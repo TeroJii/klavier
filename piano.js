@@ -94,7 +94,7 @@ volume.addEventListener('input', () => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || (event.target !== volume && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName))) return;
   if (event.key.length !== 1) return;
   const index = shortcuts.indexOf(event.key.toLowerCase());
   if (index === -1) return;
