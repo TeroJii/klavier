@@ -5,9 +5,34 @@ const noteNames = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A',
 const keys = [];
 const voices = new Map();
 const pressedKeys = new Map();
+const practiceSong = document.querySelector('#practice-song');
+const practiceSpeed = document.querySelector('#practice-speed');
+const practiceStart = document.querySelector('#practice-start');
+const practiceStatus = document.querySelector('#practice-status');
+const practiceSource = Symbol('practice');
+const songs = {
+  twinkle: [
+    [12, 1], [12, 1], [19, 1], [19, 1], [21, 1], [21, 1], [19, 2],
+    [17, 1], [17, 1], [16, 1], [16, 1], [14, 1], [14, 1], [12, 2],
+    [19, 1], [19, 1], [17, 1], [17, 1], [16, 1], [16, 1], [14, 2],
+    [19, 1], [19, 1], [17, 1], [17, 1], [16, 1], [16, 1], [14, 2],
+    [12, 1], [12, 1], [19, 1], [19, 1], [21, 1], [21, 1], [19, 2],
+    [17, 1], [17, 1], [16, 1], [16, 1], [14, 1], [14, 1], [12, 2]
+  ],
+  ode: [
+    [16, 1], [16, 1], [17, 1], [19, 1], [19, 1], [17, 1], [16, 1], [14, 1],
+    [12, 1], [12, 1], [14, 1], [16, 1], [16, 1.5], [14, 0.5], [14, 2],
+    [16, 1], [16, 1], [17, 1], [19, 1], [19, 1], [17, 1], [16, 1], [14, 1],
+    [12, 1], [12, 1], [14, 1], [16, 1], [14, 1.5], [12, 0.5], [12, 2]
+  ]
+};
 let audio;
 let master;
 let whiteCount = 0;
+let practiceTimer;
+let practiceReleaseTimer;
+let practiceIndex;
+let practicing = false;
 
 for (let index = 0; index < 32; index++) {
   const midi = 48 + index;
@@ -89,6 +114,58 @@ function stopNote(source) {
   }
 }
 
+function releasePracticeNote() {
+  stopNote(practiceSource);
+  if (practiceIndex !== undefined) keys[practiceIndex].classList.remove('practice-active');
+  practiceIndex = undefined;
+}
+
+function stopPractice(message) {
+  clearTimeout(practiceTimer);
+  clearTimeout(practiceReleaseTimer);
+  releasePracticeNote();
+  practicing = false;
+  practiceStart.textContent = 'Start practice';
+  practiceStatus.textContent = message;
+}
+
+function playPracticeNote(position) {
+  const song = songs[practiceSong.value];
+  if (position === song.length) {
+    stopPractice('Practice complete. Ready to play again.');
+    return;
+  }
+  const [index, beats] = song[position];
+  const duration = beats * 500 / Number(practiceSpeed.value);
+  practiceIndex = index;
+  keys[index].classList.add('practice-active');
+  const scroll = piano.parentElement;
+  if (keys[index].offsetLeft < scroll.scrollLeft) {
+    scroll.scrollLeft = keys[index].offsetLeft;
+  } else if (keys[index].offsetLeft + keys[index].offsetWidth > scroll.scrollLeft + scroll.clientWidth) {
+    scroll.scrollLeft = keys[index].offsetLeft + keys[index].offsetWidth - scroll.clientWidth;
+  }
+  startNote(index, practiceSource);
+  practiceReleaseTimer = setTimeout(releasePracticeNote, duration * 0.85);
+  practiceTimer = setTimeout(() => playPracticeNote(position + 1), duration);
+}
+
+practiceStart.addEventListener('click', () => {
+  if (practicing) {
+    stopPractice('Practice stopped.');
+    return;
+  }
+  practicing = true;
+  practiceStart.textContent = 'Stop practice';
+  practiceStatus.textContent = 'Playing. Follow the highlighted keys.';
+  piano.parentElement.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  playPracticeNote(0);
+});
+
+practiceSong.addEventListener('change', () => {
+  if (practicing) stopPractice('Song changed. Start practice when ready.');
+});
+
 volume.addEventListener('input', () => {
   if (master) master.gain.value = Number(volume.value) * 0.18;
 });
@@ -111,6 +188,7 @@ document.addEventListener('keyup', event => {
 });
 
 window.addEventListener('blur', () => {
+  if (practicing) stopPractice('Practice stopped.');
   pressedKeys.clear();
   for (const source of voices.keys()) stopNote(source);
 });

@@ -38,6 +38,30 @@
       </div>
     </section>
 
+    <section class="practice" aria-labelledby="practice-title">
+      <div>
+        <h2 id="practice-title">Practice a melody</h2>
+        <p>Listen and play along as the keys light up.</p>
+      </div>
+      <div class="practice-controls">
+        <label>SONG
+          <select id="practice-song">
+            <option value="twinkle">Twinkle Twinkle Little Star</option>
+            <option value="ode">Ode to Joy</option>
+          </select>
+        </label>
+        <label>SPEED
+          <select id="practice-speed">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+          </select>
+        </label>
+        <button id="practice-start" type="button">Start practice</button>
+      </div>
+      <p id="practice-status" class="practice-status" role="status">Choose a song and start practicing.</p>
+    </section>
+
     <section class="instructions" aria-label="How to play">
       <div class="instruction-icon" aria-hidden="true">♫</div>
       <div>
