@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, sans-serif;
+  color: #242d29;
+  background: #f6f3ed;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1280px; margin: auto; padding: 0 52px; }
+.topbar { height: 100px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e4e0d7; }
+.brand { color: inherit; text-decoration: none; font-family: Georgia, serif; font-size: 25px; font-weight: bold; letter-spacing: -1px; }
+.brand-mark { display: inline-grid; place-items: center; width: 33px; height: 33px; margin-right: 7px; color: #fff; background: #314d40; border-radius: 9px; font-size: 20px; }
+.brand-dot { color: #ca8666; }
+.topbar-note, .eyebrow, .instrument-name, .volume, .instrument-footer, footer { font-size: 10px; font-weight: 700; letter-spacing: 1.6px; }
+.topbar-note { color: #8d978f; }
+.intro { padding: 78px 0 48px; text-align: center; }
+.eyebrow { color: #799382; }
+.eyebrow span, .status-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #8ba891; }
+h1 { margin: 20px 0 16px; font: 64px/1.05 Georgia, serif; letter-spacing: -2.5px; }
+h1 em { color: #789480; font-weight: normal; }
+.intro-copy { max-width: 450px; margin: auto; color: #7d8580; font-size: 15px; line-height: 1.8; }
+.instrument { padding: 27px 30px 0; border-radius: 13px; background: #344c40; box-shadow: 0 20px 40px #344c4026; }
+.instrument-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 0 2px 24px; }
+.instrument-name { margin: 0 0 8px; color: #edf2eb; }
+.instrument-subtitle { margin: 0; color: #a7b6ab; font: 13px Georgia, serif; }
+.volume { display: flex; align-items: center; gap: 12px; color: #c4d0c5; }
+.volume input { width: 105px; accent-color: #b6c8b3; cursor: pointer; }
+.keyboard-scroll { overflow-x: auto; border-radius: 4px; }
+.piano { display: flex; position: relative; min-width: 920px; height: 250px; user-select: none; touch-action: pan-x; }
+.key { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: pan-x; }
+.key:focus-visible { outline: 3px solid #d88e6e; outline-offset: -4px; }
+.key.white { position: relative; flex: 1; min-width: 0; padding: 0 0 17px; border: 1px solid #d9ddd7; border-radius: 0 0 5px 5px; background: #fbfcf8; color: #506158; display: flex; justify-content: center; align-items: end; }
+.key.white.active { background: #d7e4d7; }
+.key.black { position: absolute; z-index: 2; top: 0; width: 3.4%; height: 61%; padding: 0 0 12px; border: 0; border-radius: 0 0 4px 4px; background: #202c27; color: #94a39a; box-shadow: inset 0 -5px 0 #17211c, 0 3px 4px #0003; display: flex; justify-content: center; align-items: end; }
+.key.black.active { background: #63816d; color: #000; }
+.key-label { font-size: 10px; font-weight: bold; text-transform: uppercase; }
+.instrument-footer { display: flex; justify-content: space-between; padding: 20px 2px; color: #a4b8aa; font-size: 9px; }
+.instructions { display: flex; gap: 18px; max-width: 510px; margin: 52px auto 80px; }
+.instruction-icon { flex: 0 0 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: #e6ece3; color: #688a73; font-size: 22px; }
+.instructions h2 { margin: 1px 0 8px; font: bold 18px Georgia, serif; }
+.instructions p { margin: 0; color: #858d86; font-size: 13px; line-height: 1.7; }
+footer { display: flex; justify-content: center; gap: 14px; padding: 25px 0; border-top: 1px solid #e4e0d7; color: #a1aaa2; font-size: 9px; }
+footer span { color: #bc907a; }
+@media (max-width: 600px) {
+  main { padding: 0 20px; }
+  .topbar { height: 75px; }
+  .topbar-note { display: none; }
+  .intro { padding: 60px 0 38px; }
+  h1 { font-size: 46px; }
+  .instrument { padding: 22px 16px 0; }
+  .instrument-header { align-items: flex-start; }
+  .volume { flex-direction: column; align-items: flex-end; gap: 6px; }
+  .volume input { width: 80px; }
+  .piano { height: 210px; }
+  .instructions { margin: 40px auto 60px; }
+}

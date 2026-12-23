@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <title>Klavier — a little piano for the web</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="piano.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Klavier home"><span class="brand-mark">K</span> klavier<span class="brand-dot">.</span></a>
+      <span class="topbar-note">A LITTLE PIANO FOR THE WEB</span>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow"><span></span> YOUR SPACE TO PLAY</p>
+      <h1>Make a little <em>music.</em></h1>
+      <p class="intro-copy">A piano, right here in your browser. Take a moment, find a melody, and see where it takes you.</p>
+    </section>
+
+    <section class="instrument" aria-label="Piano">
+      <div class="instrument-header">
+        <div>
+          <p class="instrument-name">THE KLAVIER PIANO</p>
+          <p class="instrument-subtitle">32 keys &nbsp;·&nbsp; just you and the music</p>
+        </div>
+        <label class="volume">VOLUME <input id="volume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume"></label>
+      </div>
+      <div class="keyboard-scroll" aria-label="Scrollable piano keyboard">
+        <div id="piano" class="piano" aria-label="32 piano keys, C3 through G5"></div>
+      </div>
+      <div class="instrument-footer">
+        <span><span class="status-dot"></span> READY TO PLAY</span>
+        <span>C3 — G5</span>
+      </div>
+    </section>
+
+    <section class="instructions" aria-label="How to play">
+      <div class="instruction-icon" aria-hidden="true">♫</div>
+      <div>
+        <h2>Play it your way</h2>
+        <p>Click or touch the keys, or use your computer keyboard. The letters on the keys show you what to press. Play a few notes together to make a chord.</p>
+      </div>
+    </section>
+    <footer>MADE FOR THE JOY OF PLAYING <span>✳</span> TAKE YOUR TIME</footer>
+  </main>
+</body>
+</html>
