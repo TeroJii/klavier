@@ -32,7 +32,7 @@ h1 em { color: #789480; font-weight: normal; }
 .key:focus-visible { outline: 3px solid #d88e6e; outline-offset: -4px; }
 .key.white { position: relative; flex: 1; min-width: 0; padding: 0 0 17px; border: 1px solid #d9ddd7; border-radius: 0 0 5px 5px; background: #fbfcf8; color: #506158; display: flex; justify-content: center; align-items: end; }
 .key.white.active { background: #d7e4d7; }
-.key.white.practice-active { background: #e8b99d; }
+.key.white.practice-active { background: #e8b99d; color: #344c40; }
 .key.black { position: absolute; z-index: 2; top: 0; width: 3.4%; height: 61%; padding: 0 0 12px; border: 0; border-radius: 0 0 4px 4px; background: #202c27; color: #94a39a; box-shadow: inset 0 -5px 0 #17211c, 0 3px 4px #0003; display: flex; justify-content: center; align-items: end; }
 .key.black.active { background: #63816d; color: #000; }
 .key.black.practice-active { background: #c97f60; color: #000; }
